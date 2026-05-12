@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}Заявления{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2>Заявления</h2>
+    <a class="button" href="{% url 'admissions:application_create' %}">Добавить</a>
+</div>
+<form class="filters filters-wide" method="get">
+    <input type="text" name="q" value="{{ q }}" placeholder="ФИО, код или название специальности">
+    <select name="status">
+        <option value="">Все статусы</option>
+        {% for value, label in status_choices %}
+            <option value="{{ value }}" {% if status == value %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+    </select>
+    <select name="specialty">
+        <option value="">Все специальности</option>
+        {% for item in specialties %}
+            <option value="{{ item.pk }}" {% if specialty_id == item.pk|stringformat:'s' %}selected{% endif %}>{{ item.code }} {{ item.name }}</option>
+        {% endfor %}
+    </select>
+    <select name="order">
+        <option value="-submitted_at" {% if order == '-submitted_at' %}selected{% endif %}>Сначала новые</option>
+        <option value="submitted_at" {% if order == 'submitted_at' %}selected{% endif %}>Сначала старые</option>
+        <option value="-total_score" {% if order == '-total_score' %}selected{% endif %}>По убыванию рейтинга</option>
+        <option value="total_score" {% if order == 'total_score' %}selected{% endif %}>По возрастанию рейтинга</option>
+        <option value="applicant__last_name" {% if order == 'applicant__last_name' %}selected{% endif %}>По фамилии</option>
+    </select>
+    <button class="button" type="submit">Применить</button>
+</form>
+<div class="card">
+    <table>
+        <thead>
+            <tr><th>ID</th><th>Абитуриент</th><th>Специальность</th><th>Статус</th><th>Аттестат</th><th>Итог</th><th></th></tr>
+        </thead>
+        <tbody>
+            {% for application in applications %}
+            <tr>
+                <td>{{ application.pk }}</td>
+                <td>{{ application.applicant.full_name }}</td>
+                <td>{{ application.specialty.code }} {{ application.specialty.name }}</td>
+                <td>{{ application.get_status_display }}</td>
+                <td>{{ application.gpa }}</td>
+                <td>{{ application.total_score }}</td>
+                <td><a href="{% url 'admissions:application_detail' application.pk %}">Открыть</a></td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="7">Нет данных</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

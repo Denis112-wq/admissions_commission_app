@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Специальность{% endblock %}
+{% block content %}
+<h2>{{ title }}</h2>
+<div class="card form-card">
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="button" type="submit">Сохранить</button>
+    </form>
+</div>
+{% endblock %}

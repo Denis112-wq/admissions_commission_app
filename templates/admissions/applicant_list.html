@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Абитуриенты{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2>Абитуриенты</h2>
+    <a class="button" href="{% url 'admissions:applicant_create' %}">Добавить</a>
+</div>
+<form class="filters" method="get">
+    <input type="text" name="q" value="{{ q }}" placeholder="Поиск по ФИО, телефону, email">
+    <button class="button" type="submit">Найти</button>
+</form>
+<div class="card">
+    <table>
+        <thead>
+            <tr><th>ФИО</th><th>Телефон</th><th>Email</th><th></th></tr>
+        </thead>
+        <tbody>
+            {% for applicant in applicants %}
+            <tr>
+                <td>{{ applicant.full_name }}</td>
+                <td>{{ applicant.phone }}</td>
+                <td>{{ applicant.email }}</td>
+                <td><a href="{% url 'admissions:applicant_detail' applicant.pk %}">Открыть</a></td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4">Нет данных</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

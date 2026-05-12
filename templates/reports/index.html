@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block title %}Отчеты{% endblock %}
+{% block content %}
+<h2>Отчеты</h2>
+<div class="grid grid-2">
+    <div class="card">
+        <h3>Количество заявлений по специальностям</h3>
+        <table>
+            <thead>
+                <tr><th>Код</th><th>Специальность</th><th>Количество</th></tr>
+            </thead>
+            <tbody>
+                {% for row in by_specialty %}
+                <tr>
+                    <td>{{ row.specialty__code }}</td>
+                    <td>{{ row.specialty__name }}</td>
+                    <td>{{ row.total }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="3">Нет данных</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="card">
+        <h3>Количество заявлений по статусам</h3>
+        <table>
+            <thead>
+                <tr><th>Статус</th><th>Количество</th></tr>
+            </thead>
+            <tbody>
+                {% for row in by_status %}
+                <tr>
+                    <td>{{ row.status }}</td>
+                    <td>{{ row.total }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="2">Нет данных</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+<div class="card top-gap">
+    <h3>Рекомендованные к зачислению</h3>
+    <table>
+        <thead>
+            <tr><th>Абитуриент</th><th>Специальность</th><th>Итоговый показатель</th></tr>
+        </thead>
+        <tbody>
+            {% for item in recommended %}
+            <tr>
+                <td>{{ item.applicant.full_name }}</td>
+                <td>{{ item.specialty.code }} {{ item.specialty.name }}</td>
+                <td>{{ item.total_score }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="3">Нет рекомендованных заявлений</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

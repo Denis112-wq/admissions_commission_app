@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Карточка абитуриента{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2>{{ applicant.full_name }}</h2>
+    <div class="button-group">
+        <a class="button" href="{% url 'admissions:applicant_update' applicant.pk %}">Изменить</a>
+        <a class="button button-light" href="{% url 'admissions:application_create' %}?applicant={{ applicant.pk }}">Создать заявление</a>
+    </div>
+</div>
+<div class="grid grid-2">
+    <div class="card">
+        <h3>Основные данные</h3>
+        <p><strong>Дата рождения:</strong> {{ applicant.birth_date }}</p>
+        <p><strong>Телефон:</strong> {{ applicant.phone }}</p>
+        <p><strong>Email:</strong> {{ applicant.email|default:'—' }}</p>
+        <p><strong>Адрес:</strong> {{ applicant.address|default:'—' }}</p>
+        <p><strong>Паспорт:</strong> {{ applicant.passport_series }} {{ applicant.passport_number }}</p>
+    </div>
+    <div class="card">
+        <h3>Образование</h3>
+        <p><strong>Организация:</strong> {{ applicant.education_institution|default:'—' }}</p>
+        <p><strong>Год окончания:</strong> {{ applicant.education_year|default:'—' }}</p>
+        <p><strong>Примечание:</strong> {{ applicant.notes|default:'—' }}</p>
+    </div>
+</div>
+<div class="card top-gap">
+    <h3>Заявления</h3>
+    <table>
+        <thead>
+            <tr><th>ID</th><th>Специальность</th><th>Статус</th><th>Итог</th><th></th></tr>
+        </thead>
+        <tbody>
+            {% for application in applicant.applications.all %}
+            <tr>
+                <td>{{ application.pk }}</td>
+                <td>{{ application.specialty.code }} {{ application.specialty.name }}</td>
+                <td>{{ application.get_status_display }}</td>
+                <td>{{ application.total_score }}</td>
+                <td><a href="{% url 'admissions:application_detail' application.pk %}">Открыть</a></td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5">Заявлений пока нет</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

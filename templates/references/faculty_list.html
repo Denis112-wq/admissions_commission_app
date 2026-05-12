@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Подразделения{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2>Подразделения</h2>
+    <a class="button" href="{% url 'references:faculty_create' %}">Добавить</a>
+</div>
+<div class="card">
+    <table>
+        <thead>
+            <tr><th>Код</th><th>Название</th><th>Активно</th><th></th></tr>
+        </thead>
+        <tbody>
+            {% for faculty in faculties %}
+            <tr>
+                <td>{{ faculty.code }}</td>
+                <td>{{ faculty.name }}</td>
+                <td>{{ faculty.is_active|yesno:'Да,Нет' }}</td>
+                <td><a href="{% url 'references:faculty_update' faculty.pk %}">Изменить</a></td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4">Нет данных</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

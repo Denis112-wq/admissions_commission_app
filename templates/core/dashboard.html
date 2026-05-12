@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}Главная{% endblock %}
+{% block content %}
+<h2>Главная панель</h2>
+<div class="grid grid-5">
+    <div class="card stat-card"><div class="stat-label">Абитуриенты</div><div class="stat-value">{{ applicant_count }}</div></div>
+    <div class="card stat-card"><div class="stat-label">Заявления</div><div class="stat-value">{{ application_count }}</div></div>
+    <div class="card stat-card"><div class="stat-label">Подразделения</div><div class="stat-value">{{ faculty_count }}</div></div>
+    <div class="card stat-card"><div class="stat-label">Специальности</div><div class="stat-value">{{ specialty_count }}</div></div>
+    <div class="card stat-card"><div class="stat-label">Рекомендованы</div><div class="stat-value">{{ recommended_count }}</div></div>
+</div>
+
+<div class="grid grid-2 top-gap">
+    <div class="card">
+        <h3>Статусы заявлений</h3>
+        <table>
+            <thead>
+                <tr><th>Статус</th><th>Количество</th></tr>
+            </thead>
+            <tbody>
+                {% for row in applications_by_status %}
+                <tr>
+                    <td>{{ row.status }}</td>
+                    <td>{{ row.total }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="2">Нет данных</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="card">
+        <h3>Лидеры по итоговому показателю</h3>
+        <table>
+            <thead>
+                <tr><th>Абитуриент</th><th>Специальность</th><th>Итог</th></tr>
+            </thead>
+            <tbody>
+                {% for item in top_applications %}
+                <tr>
+                    <td><a href="{% url 'admissions:application_detail' item.pk %}">{{ item.applicant.full_name }}</a></td>
+                    <td>{{ item.specialty.code }}</td>
+                    <td>{{ item.total_score }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="3">Нет данных</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

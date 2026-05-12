@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Специальности{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2>Специальности</h2>
+    <a class="button" href="{% url 'references:specialty_create' %}">Добавить</a>
+</div>
+<div class="card">
+    <table>
+        <thead>
+            <tr><th>Код</th><th>Название</th><th>Подразделение</th><th>Форма</th><th></th></tr>
+        </thead>
+        <tbody>
+            {% for specialty in specialties %}
+            <tr>
+                <td>{{ specialty.code }}</td>
+                <td>{{ specialty.name }}</td>
+                <td>{{ specialty.faculty.name }}</td>
+                <td>{{ specialty.get_study_form_display }}</td>
+                <td><a href="{% url 'references:specialty_update' specialty.pk %}">Изменить</a></td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5">Нет данных</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

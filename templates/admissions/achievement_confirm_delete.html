@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Удаление достижения{% endblock %}
+{% block content %}
+<div class="card form-card">
+    <h2>Удаление достижения</h2>
+    <p>Удалить достижение «{{ achievement.title }}»?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button class="button button-danger" type="submit">Удалить</button>
+        <a class="button button-light" href="{% url 'admissions:application_detail' application.pk %}">Отмена</a>
+    </form>
+</div>
+{% endblock %}
